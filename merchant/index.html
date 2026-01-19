@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Strativa Merchant Portal</title>
+  <link rel="stylesheet" href="merchant.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <h1>Merchant Portal</h1>
+      <p>Review your assigned leads and follow up with clarity.</p>
+    </header>
+
+    <section class="card" id="login-card">
+      <h2>Merchant Login</h2>
+      <form id="merchant-login">
+        <label>
+          Email
+          <input type="email" name="email" required />
+        </label>
+        <label>
+          Password
+          <input type="password" name="password" required />
+        </label>
+        <button class="btn primary" type="submit">Login</button>
+      </form>
+      <p class="muted" id="login-status"></p>
+    </section>
+
+    <section class="portal" id="portal" aria-hidden="true">
+      <nav class="tabs">
+        <button class="tab active" data-tab="leads">Leads</button>
+        <button class="tab" data-tab="settings">Settings</button>
+        <button class="tab" data-tab="account">Account</button>
+      </nav>
+
+      <div class="tab-content" data-content="leads">
+        <div class="card">
+          <h2>Your Leads</h2>
+          <div id="lead-list" class="list"></div>
+          <button class="btn secondary" id="load-more">Load more</button>
+        </div>
+        <div class="card" id="lead-detail">
+          <h3>Lead Detail</h3>
+          <div id="lead-info" class="detail"></div>
+        </div>
+      </div>
+
+      <div class="tab-content" data-content="settings" hidden>
+        <div class="card">
+          <h2>Settings</h2>
+          <p class="muted">Coming soon: notifications, assignment preferences, and follow-up templates.</p>
+        </div>
+      </div>
+
+      <div class="tab-content" data-content="account" hidden>
+        <div class="card">
+          <h2>Account</h2>
+          <p class="muted">Need access updates? Contact Strativa admin support.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="merchant.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Strativa Build Assessment</title>
+  <link rel="stylesheet" href="storefront.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero reveal" aria-live="polite">
+      <div class="hero-card">
+        <span class="pill">Strativa Solutions · Build Readiness</span>
+        <h1>Planning a build, renovation, or roof upgrade in Jamaica?</h1>
+        <p class="lead">
+          This 2-minute interactive assessment helps us understand your project, financing options, and readiness—so we can
+          guide you properly and help you avoid overpricing, delays, and poor workmanship.
+        </p>
+        <ul class="micro-bullets">
+          <li>✔ Built for Jamaican projects</li>
+          <li>✔ Helps us recommend the right financing &amp; build path</li>
+          <li>✔ No pressure — just clarity</li>
+        </ul>
+        <div class="steps-preview">
+          <div>
+            <strong>Step 1</strong>
+            <span>Project type</span>
+          </div>
+          <div>
+            <strong>Step 2</strong>
+            <span>Land status</span>
+          </div>
+          <div>
+            <strong>Step 3</strong>
+            <span>Readiness + financing</span>
+          </div>
+        </div>
+        <button class="btn primary" data-action="start">Start My Build Assessment</button>
+      </div>
+    </header>
+
+    <main class="assessment">
+      <div class="progress">
+        <div class="progress-track">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <span class="progress-label" id="progress-label">Step 0 of 12</span>
+      </div>
+
+      <div class="card-stack" id="card-stack">
+        <section class="card" data-step="0" aria-hidden="false">
+          <h2>Welcome</h2>
+          <p>Tap start to begin your build readiness assessment.</p>
+          <button class="btn primary" data-action="start">Start My Build Assessment</button>
+        </section>
+
+        <section class="card" data-step="1" aria-hidden="true">
+          <h2>Step 1 — Project Type</h2>
+          <p>What best describes the project you’re considering?</p>
+          <div class="options-grid">
+            <button class="option" data-field="project_type" data-value="NEW_HOME_BUILD">New home build</button>
+            <button class="option" data-field="project_type" data-value="RENOVATION_EXTENSION">Renovation or extension</button>
+            <button class="option" data-field="project_type" data-value="COMMERCIAL_MULTI_UNIT">Commercial / multi-unit</button>
+            <button class="option" data-field="project_type" data-value="ROOF_WATERPROOFING_ONLY">Roof or waterproofing only</button>
+            <button class="option" data-field="project_type" data-value="EXPLORING_NOT_SURE">Exploring / not sure</button>
+          </div>
+        </section>
+
+        <section class="card" data-step="2" aria-hidden="true">
+          <h2>Step 2 — Land Access</h2>
+          <p>Land status affects design options, approvals, and financing pathways.</p>
+          <div class="options-grid">
+            <button class="option" data-field="land_access" data-value="OWN_LAND">Own land</button>
+            <button class="option" data-field="land_access" data-value="FAMILY_OWNED_LAND">Family owned land</button>
+            <button class="option" data-field="land_access" data-value="LEASE_LONG_TERM">Lease long term</button>
+            <button class="option" data-field="land_access" data-value="NO_LAND_YET">No land yet</button>
+            <button class="option" data-field="land_access" data-value="INTERESTED_IN_PURCHASING_LAND">Interested in purchasing land</button>
+          </div>
+        </section>
+
+        <section class="card" data-step="3" aria-hidden="true">
+          <h2>Step 3 — Property Status</h2>
+          <div class="options-grid">
+            <button class="option" data-field="property_status" data-value="OWNED_TITLE_AVAILABLE">Owned + title available</button>
+            <button class="option" data-field="property_status" data-value="FAMILY_OWNED_PERMISSIONS_PROGRESS">Family owned + permissions in progress</button>
+            <button class="option" data-field="property_status" data-value="RENTED_LEASED">Rented / leased</button>
+            <button class="option" data-field="property_status" data-value="SORTING_OWNERSHIP">Sorting ownership</button>
+            <button class="option" data-field="property_status" data-value="NOT_APPLICABLE_YET">Not applicable yet</button>
+          </div>
+        </section>
+
+        <section class="card" data-step="4" aria-hidden="true">
+          <h2>Step 4 — Build Readiness</h2>
+          <p class="muted">Drag the slider to match your current stage.</p>
+          <div class="slider-wrap">
+            <input type="range" min="0" max="4" step="1" value="0" id="readiness-slider" aria-label="Build readiness" />
+            <div class="slider-label" id="readiness-label">IDEA</div>
+          </div>
+          <p class="insight" id="readiness-insight"></p>
+          <button class="btn secondary" data-action="next">Continue</button>
+        </section>
+
+        <section class="card" data-step="5" aria-hidden="true">
+          <h2>Step 5 — Previous Estimates</h2>
+          <p class="muted">Many estimates lack full BOQs or waterproofing allowances, which leads to overruns.</p>
+          <div class="options-grid">
+            <button class="option" data-field="previous_estimates" data-value="WRITTEN_ESTIMATE">Written estimate</button>
+            <button class="option" data-field="previous_estimates" data-value="ROUGH_OR_VERBAL">Rough or verbal</button>
+            <button class="option" data-field="previous_estimates" data-value="NO_ESTIMATE_YET">No estimate yet</button>
+            <button class="option" data-field="previous_estimates" data-value="COMPARING_OPTIONS">Comparing options</button>
+          </div>
+        </section>
+
+        <section class="card" data-step="6" aria-hidden="true">
+          <h2>Step 6 — Financing Method</h2>
+          <p class="muted">Select up to two financing paths.</p>
+          <div class="options-grid">
+            <button class="option multi" data-field="financing_methods" data-value="SELF_FINANCING">Self financing</button>
+            <button class="option multi" data-field="financing_methods" data-value="PARTIAL_FINANCING">Partial financing</button>
+            <button class="option multi" data-field="financing_methods" data-value="NHT_FINANCING">NHT financing</button>
+            <button class="option multi" data-field="financing_methods" data-value="IN_HOUSE_FINANCING_PARTNERS">In-house financing partners</button>
+            <button class="option multi" data-field="financing_methods" data-value="STILL_EXPLORING">Still exploring</button>
+          </div>
+          <button class="btn secondary" data-action="next">Continue</button>
+        </section>
+
+        <section class="card" data-step="7" aria-hidden="true">
+          <h2>Step 7 — NHT Status</h2>
+          <div class="options-grid">
+            <button class="option" data-field="nht_status" data-value="CURRENT_CONTRIBUTOR">Current contributor</button>
+            <button class="option" data-field="nht_status" data-value="PAST_CONTRIBUTOR">Past contributor</button>
+            <button class="option" data-field="nht_status" data-value="NOT_A_CONTRIBUTOR">Not a contributor</button>
+            <button class="option" data-field="nht_status" data-value="NOT_SURE">Not sure</button>
+          </div>
+        </section>
+
+        <section class="card" data-step="8" aria-hidden="true">
+          <h2>Step 8 — Parish</h2>
+          <label class="select-wrap" for="parish-select">
+            <span>Select parish</span>
+            <select id="parish-select" aria-label="Parish">
+              <option value="">Choose one</option>
+              <option value="KINGSTON">Kingston</option>
+              <option value="ST_ANDREW">St. Andrew</option>
+              <option value="ST_CATHERINE">St. Catherine</option>
+              <option value="CLARENDON">Clarendon</option>
+              <option value="MANCHESTER">Manchester</option>
+              <option value="ST_ANN">St. Ann</option>
+              <option value="ST_JAMES">St. James</option>
+              <option value="ST_ELIZABETH">St. Elizabeth</option>
+              <option value="OTHER">Other</option>
+            </select>
+          </label>
+          <button class="btn secondary" data-action="next">Continue</button>
+        </section>
+
+        <section class="card" data-step="9" aria-hidden="true">
+          <h2>Step 9 — Vision</h2>
+          <p class="muted">Optional: share any vision or must-haves (max 280 chars).</p>
+          <textarea id="vision-text" rows="4" maxlength="280" placeholder="Share your vision..."></textarea>
+          <div class="char-count" id="vision-count">0 / 280</div>
+          <button class="btn secondary" data-action="next">Continue</button>
+        </section>
+
+        <section class="card" data-step="10" aria-hidden="true">
+          <h2>Your Build Readiness Snapshot</h2>
+          <p class="muted">Authority line: Based on common issues we see across Jamaican residential and commercial projects.</p>
+          <div class="snapshot" id="snapshot-panel"></div>
+          <button class="btn secondary" data-action="next">Continue to report</button>
+        </section>
+
+        <section class="card" data-step="11" aria-hidden="true">
+          <h2>Want your Build Clarity Report™ with next steps, risk flags, and financing guidance?</h2>
+          <form id="lead-form">
+            <label>
+              Full name
+              <input type="text" name="full_name" required />
+            </label>
+            <label>
+              Phone / WhatsApp
+              <input type="tel" name="phone_whatsapp" required />
+            </label>
+            <label>
+              Email
+              <input type="email" name="email" required />
+            </label>
+            <button class="btn primary" type="submit">Send My Report</button>
+          </form>
+          <p class="trust">We only reach out with relevant guidance — no spam, no pressure.</p>
+        </section>
+
+        <section class="card" data-step="12" aria-hidden="true">
+          <h2>Let’s Review This Together</h2>
+          <ul class="summary-list" id="summary-list"></ul>
+          <button class="btn primary" id="book-call">📅 Book My Build Strategy Call</button>
+          <p class="trust">✔ No obligation · ✔ 15–30 minutes · ✔ Focused on clarity, not pressure</p>
+          <p class="muted">After booking on Lapsula, come back to this tab to see next steps.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="storefront.js" defer></script>
+</body>
+</html>

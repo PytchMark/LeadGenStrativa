@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Strativa Admin Portal</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <h1>Admin Portal</h1>
+      <p>Manage merchants and track lead readiness at scale.</p>
+    </header>
+
+    <section class="card" id="login-card">
+      <h2>Admin Login</h2>
+      <form id="admin-login">
+        <label>
+          Username
+          <input type="text" name="username" required />
+        </label>
+        <label>
+          Password
+          <input type="password" name="password" required />
+        </label>
+        <button class="btn primary" type="submit">Login</button>
+      </form>
+      <p class="muted" id="login-status"></p>
+    </section>
+
+    <section class="portal" id="portal" aria-hidden="true">
+      <nav class="tabs">
+        <button class="tab active" data-tab="leads">Leads</button>
+        <button class="tab" data-tab="merchants">Merchants</button>
+      </nav>
+
+      <div class="tab-content" data-content="leads">
+        <div class="card">
+          <div class="search-bar">
+            <input type="search" id="lead-search" placeholder="Search leads" />
+            <button class="btn secondary" id="lead-search-btn">Search</button>
+          </div>
+          <div id="lead-list" class="list"></div>
+          <button class="btn secondary" id="lead-load-more">Load more</button>
+        </div>
+      </div>
+
+      <div class="tab-content" data-content="merchants" hidden>
+        <div class="card">
+          <div class="search-bar">
+            <input type="search" id="merchant-search" placeholder="Search merchants" />
+            <button class="btn secondary" id="merchant-search-btn">Search</button>
+          </div>
+          <div id="merchant-list" class="list"></div>
+          <button class="btn secondary" id="merchant-load-more">Load more</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="admin.js" defer></script>
+</body>
+</html>
